@@ -1,0 +1,23 @@
+{
+  
+  "name": "fsd_aiml_a",
+  "version": "1.0.0",
+  "type": "module"
+,
+  "description": "",
+  "main": "demo1.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kritikaushik1/fsd_aiml_A.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kritikaushik1/fsd_aiml_A/issues"
+  },
+  "homepage": "https://github.com/kritikaushik1/fsd_aiml_A#readme"
+}
