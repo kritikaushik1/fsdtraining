@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+
+</head>
+<body>
+    <h1>DOM Manipulation</h1>
+    <button onclick="addPara()">Add Paragraph</button>
+    <div id="root"></div>
+</body>
+<script>
+    function addPara()
+    {
+        const para = document.createElement("p");
+        para.innerText = "This is a new paragraph.";
+        const root = document.getElementById("root");
+        root.appendChild(para);
+    }
+</script>
+</html>

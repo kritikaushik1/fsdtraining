@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub User</title>
+
+    <script>
+        async function loadUserdetails(username) {
+            try {
+                const url = `https://api.github.com/users/${username}`;
+                const res = await fetch(url);
+                console.log(res.ok)
+
+                if (!res.ok) {
+                    throw new Error("User not found");
+                }
+
+                const data = await res.json();
+
+                console.log("Data:", data);
+
+                const f = `
+                    <img src="${data.avatar_url}" width="150">
+
+                    <h2>${data.name || "No Name"}</h2>
+
+                    <p>Username: ${data.login}</p>
+
+                    <p>Bio: ${data.bio || "No bio"}</p>
+
+                    <p>Repositories: ${data.public_repos}</p>
+
+                    <a href="${data.html_url}" target="_blank">
+                        GitHub Profile
+                    </a>
+                `;
+
+                const el = document.getElementById("user");
+                el.innerHTML = f;
+
+            } catch (err) {
+                console.log("Error:", err);
+
+                document.getElementById("user").innerHTML =
+                    `<p style="color:red;">User not found!</p>`;
+            }
+        }
+
+        function searchUser() {
+            const username = document.getElementById("username").value;
+
+            if (username.trim() === "") {
+                alert("Please enter a username");
+                return;
+            }
+
+            loadUserdetails(username);
+        }
+    </script>
+</head>
+
+<body>
+
+    <h1>GitHub User Details</h1>
+
+    <!-- Search Bar -->
+    <input
+        type="text"
+        id="username"
+        placeholder="Enter GitHub username"
+    >
+
+    <button onclick="searchUser()">
+        Search
+    </button>
+
+    <br><br>
+
+    <!-- User Details -->
+    <div id="user"></div>
+
+</body>
+</html>
